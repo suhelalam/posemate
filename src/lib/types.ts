@@ -1,0 +1,4 @@
+export type Setting={id:string;name:string;slug:string;emoji:string;order:number};
+export type Pose={id:string;settingIds:string[];title:string;description:string;imageUrl:string;tags:string[];createdBy?:string;createdAt?:unknown};
+export const STARTER_SETTINGS:Setting[]=[
+{id:"park",name:"Park",slug:"park",emoji:"🌳",order:1},{id:"cafe",name:"Cafe",slug:"cafe",emoji:"☕",order:2},{id:"museum",name:"Museum",slug:"museum",emoji:"🖼️",order:3},{id:"hike",name:"Hike",slug:"hike",emoji:"🥾",order:4},{id:"city-street",name:"City Street",slug:"city-street",emoji:"🏙️",order:5},{id:"beach",name:"Beach",slug:"beach",emoji:"🌊",order:6},{id:"gym",name:"Gym",slug:"gym",emoji:"🏋️",order:7},{id:"home",name:"Home",slug:"home",emoji:"🏠",order:8},{id:"bar-restaurant",name:"Bar / Restaurant",slug:"bar-restaurant",emoji:"🍸",order:9},{id:"formal-event",name:"Formal Event",slug:"formal-event",emoji:"🥂",order:10}];

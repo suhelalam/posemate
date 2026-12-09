@@ -1,0 +1,1 @@
+import{Suspense}from"react";import{AdminPoseForm}from"@/components/admin-pose-form";export default function Page(){return <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-black/10"/>}><AdminPoseForm/></Suspense>}

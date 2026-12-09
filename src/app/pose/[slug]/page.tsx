@@ -1,0 +1,3 @@
+import type{Metadata}from"next";import{PoseGallery}from"@/components/pose-gallery";import{STARTER_SETTINGS}from"@/lib/types";import{slugify}from"@/lib/utils";
+export async function generateMetadata({params}:PageProps<"/pose/[slug]">):Promise<Metadata>{const{slug}=await params;const s=STARTER_SETTINGS.find(x=>x.slug===slug);return{title:s?.name??slug.replaceAll("-"," ")}}
+export default async function Page({params}:PageProps<"/pose/[slug]">){const{slug}=await params;const known=STARTER_SETTINGS.find(s=>s.slug===slug);const setting=known??{id:slug,name:slug.replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase()),slug:slugify(slug),emoji:"📍",order:99};return <PoseGallery setting={setting} custom={!known}/>}

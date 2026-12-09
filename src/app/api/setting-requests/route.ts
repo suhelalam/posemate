@@ -1,0 +1,2 @@
+import{z}from"zod";import{adminDb}from"@/lib/firebase-admin";import{FieldValue}from"firebase-admin/firestore";
+export async function POST(request:Request){try{const{name}=z.object({name:z.string().min(2).max(80)}).parse(await request.json());await adminDb().collection("settingRequests").add({name:name.trim(),createdAt:FieldValue.serverTimestamp()});return Response.json({ok:true},{status:201})}catch{return Response.json({error:"Could not submit request"},{status:400})}}
